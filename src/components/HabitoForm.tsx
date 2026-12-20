@@ -10,11 +10,15 @@ function HabitoForm({ onAdd }: HabitoFormProps) {
   const [nome, setNome] = useState("");
   const [descricao, setDescricao] = useState("");
   const [frequencia, setFrequencia] = useState<Frequencia>("diario");
+  const [erro, setErro] = useState(""); // mensagem de erro ("" = sem erro)
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault(); // não recarrega a página
 
-    if (nome.trim() === "") return; // validação simples
+    if (nome.trim() === "") {
+      setErro("Digite o nome do hábito antes de adicionar.");
+      return;
+    }
 
     onAdd({
       nome: nome.trim(),
@@ -25,16 +29,28 @@ function HabitoForm({ onAdd }: HabitoFormProps) {
     setNome("");
     setDescricao("");
     setFrequencia("diario");
+    setErro("");
   }
 
   return (
-    <form className="form" onSubmit={handleSubmit}>
+    <form className="form" onSubmit={handleSubmit} noValidate>
       <input
+        className={erro ? "invalido" : ""}
         value={nome}
-        onChange={(e) => setNome(e.target.value)}
+        onChange={(e) => {
+          setNome(e.target.value);
+          setErro(""); // some assim que a pessoa volta a digitar
+        }}
         placeholder="Novo hábito (ex.: Beber 2L de água)"
         aria-label="Nome do hábito"
+        aria-invalid={erro !== ""}
+        aria-describedby={erro ? "erro-nome" : undefined}
       />
+      {erro && (
+        <p id="erro-nome" className="erro" role="alert">
+          {erro}
+        </p>
+      )}
       <input
         value={descricao}
         onChange={(e) => setDescricao(e.target.value)}
