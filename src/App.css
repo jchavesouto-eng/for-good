@@ -265,3 +265,15 @@
     margin-left: 0;
   }
 }
+
+/* ---------- Mensagem de erro do formulário ---------- */
+.form input.invalido {
+  border-color: var(--perigo);
+}
+
+.erro {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--perigo);
+  font-size: 0.9rem;
+}
