@@ -59,10 +59,12 @@ test("Rejeita valores inválidos e preserva os registros quando a meta muda no m
 test("Persistência recupera dados válidos e preserva dados corrompidos ou armazenamento indisponível", () => {
   const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
   const values = new Map();
-  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
-    getItem: (key) => values.get(key) ?? null,
-    setItem: (key, value) => values.set(key, value),
-  } });
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true, value: {
+      getItem: (key) => values.get(key) ?? null,
+      setItem: (key, value) => values.set(key, value),
+    }
+  });
   try {
     assert.deepEqual(carregarAgua(), novaAgua());
     const agua = adicionarAgua(definirMeta(novaAgua(), "2026-12-21", 1500), "2026-12-21", 250);

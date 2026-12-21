@@ -70,6 +70,7 @@ export default function DiarioPage({ hoje, ativo }: { hoje: string; ativo: boole
   }
 
   function editar(alteracao: Partial<RegistroDiario>) {
+    setDataEscolhida(selecionado);
     atualizar(atualizarRascunho(diario, selecionado, { ...registro, ...alteracao }));
     setErro("");
     setMensagem("");
@@ -149,7 +150,17 @@ export default function DiarioPage({ hoje, ativo }: { hoje: string; ativo: boole
             </fieldset>
 
             <label className="diary-text-label" htmlFor="diary-reflection">Sua reflexão</label>
-            <textarea id="diary-reflection" value={registro.texto} maxLength={LIMITE_DIARIO} rows={8} disabled={bloqueado} onChange={(event) => editar({ texto: event.target.value })} aria-invalid={Boolean(erro)} aria-describedby={erro ? "diary-text-error diary-text-hint" : "diary-text-hint"} placeholder="O que você está achando da sua rotina? O que fez bem hoje? O que foi difícil?\n\nEscreva do seu jeito. Este espaço é seu." />
+            <textarea
+              id="diary-reflection"
+              value={registro.texto}
+              maxLength={LIMITE_DIARIO}
+              rows={8}
+              disabled={bloqueado}
+              onChange={(event) => editar({ texto: event.target.value })}
+              aria-invalid={Boolean(erro)}
+              aria-describedby={erro ? "diary-text-error diary-text-hint" : "diary-text-hint"}
+              placeholder={"O que você está achando da sua rotina? O que fez bem hoje? O que foi difícil?\n\nEscreva do seu jeito. Este espaço é seu."}
+            />
             <div className="diary-text-meta"><p id="diary-text-hint">Não precisa ser perfeito. Só precisa ser seu.</p><span>{numeros.format(registro.texto.length)} / {numeros.format(LIMITE_DIARIO)}</span></div>
             {erro && <p id="diary-text-error" className="erro diary-validation" role="alert">{erro}</p>}
             <div className="diary-editor-actions"><button type="submit" className="button-primary" disabled={bloqueado}><Icon name="check" size={17} />{salvo ? "Salvar alterações" : "Guardar este dia"}</button>{rascunho && <button type="button" className="diary-discard" onClick={descartar} disabled={bloqueado}>Descartar rascunho</button>}</div>
@@ -166,7 +177,7 @@ export default function DiarioPage({ hoje, ativo }: { hoje: string; ativo: boole
               const draft = diario.rascunhos[data];
               const entry = draft ?? diario.registros[data];
               const humor = HUMORES.find((opcao) => opcao.valor === entry.humor);
-              return <li key={data}><button type="button" className={`diary-entry${data === selecionado ? " selected" : ""}`} onClick={() => mudarDia(data, true)} aria-pressed={data === selecionado}>
+              return <li key={data}><button type="button" className={`diary-entry${data === selecionado ? " selected" : ""}`} onClick={() => mudarDia(data, true)} aria-pressed={data === selecionado} aria-label={`Abrir ${draft ? "rascunho" : "anotação"} de ${dataLocal(data).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })}`}>
                 <span className="diary-entry-date"><time dateTime={data}>{dataLocal(data).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" })}</time>{draft ? <span className="diary-draft-badge">Rascunho</span> : <Icon name="check" size={13} />}</span>
                 <span className="diary-entry-excerpt">{entry.texto.trim() || "Seu dia ainda está sendo escrito…"}</span>
                 <span className="diary-entry-bottom">{humor ? <><Rosto humor={humor.valor} />{humor.nome}</> : "Um pouquinho de você"}<Icon name="arrow" size={15} /></span>

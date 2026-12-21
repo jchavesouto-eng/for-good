@@ -12,10 +12,12 @@ const anotacao = (texto, humor = null) => ({ texto, humor });
 function comArmazenamento(tarefa) {
   const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
   const valores = new Map();
-  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
-    getItem: (chave) => valores.get(chave) ?? null,
-    setItem: (chave, valor) => valores.set(chave, valor),
-  } });
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true, value: {
+      getItem: (chave) => valores.get(chave) ?? null,
+      setItem: (chave, valor) => valores.set(chave, valor),
+    }
+  });
   try {
     tarefa(valores);
   } finally {
@@ -126,10 +128,12 @@ test("Falhas de acesso ou gravação não substituem o diário existente", () =>
   const diario = atualizarRascunho(novoDiario(), hoje, anotacao("Quero guardar esta reflexão"));
   salvarDiario(diario);
   const anterior = valores.get(CHAVE_DIARIO);
-  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
-    getItem: (chave) => valores.get(chave) ?? null,
-    setItem: () => { throw new Error("Sem espaço"); },
-  } });
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true, value: {
+      getItem: (chave) => valores.get(chave) ?? null,
+      setItem: () => { throw new Error("Sem espaço"); },
+    }
+  });
   assert.equal(salvarDiario(novoDiario()), false);
   assert.equal(valores.get(CHAVE_DIARIO), anterior);
   assert.deepEqual(carregarDiario(), diario);

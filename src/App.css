@@ -1331,3 +1331,38 @@ a.hydration-card:hover {
     gap: 4px;
   }
 }
+
+@media (max-width: 680px) {
+  .site-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 0 15px;
+    gap: 17px;
+  }
+
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+
+  .nav-link {
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 4px;
+    border-radius: 12px;
+    font-size: 10px;
+  }
+
+  .nav-link > svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-number {
+    display: none;
+  }
+}

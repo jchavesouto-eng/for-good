@@ -11,19 +11,19 @@ const OPCOES: {
   valor: Filtro;
   rotulo: string;
 }[] = [
-  {
-    valor: "todos",
-    rotulo: "Todos",
-  },
-  {
-    valor: "pendentes",
-    rotulo: "Pendentes",
-  },
-  {
-    valor: "feitos",
-    rotulo: "Concluídos",
-  },
-];
+    {
+      valor: "todos",
+      rotulo: "Todos",
+    },
+    {
+      valor: "pendentes",
+      rotulo: "Pendentes",
+    },
+    {
+      valor: "feitos",
+      rotulo: "Concluídos",
+    },
+  ];
 
 function Filtros({
   filtro,

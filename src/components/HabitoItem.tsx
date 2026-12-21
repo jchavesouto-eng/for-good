@@ -78,9 +78,8 @@ function HabitoItem({
           <span
             className="pontos"
             role="img"
-            aria-label={`Últimos 7 dias. Conclusões: ${
-              datasConcluidas || "nenhuma"
-            }`}
+            aria-label={`Últimos 7 dias. Conclusões: ${datasConcluidas || "nenhuma"
+              }`}
           >
             {ultimosDias.map((dia) => (
               <span
