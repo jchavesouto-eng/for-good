@@ -1,55 +1,37 @@
 :root {
-  --fundo: #eef3f0;
-  --superficie: #ffffff;
-  --texto: #14282a;
-  --suave: #5a6f6c;
-  --borda: #d3dfda;
-  --destaque: #0f7a66;
-  --destaque-fundo: #dff2ec;
-  --sequencia: #a86400;
-  --perigo: #b3402f;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+  --fundo: #f8f9f4;
+  --superficie: #fffefb;
+  --texto: #2d3831;
+  --suave: #6e756b;
+  --borda: #e3e6dc;
+  --destaque: #55785c;
+  --destaque-fundo: #edf2e8;
+  --lavanda: #806794;
+  --lilas: #f0ebf6;
+  --sequencia: #6c7855;
+  --perigo: #a34b56;
+  --controle: #b5bdad;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   color: var(--texto);
   background: var(--fundo);
+  font-weight: 400;
+  line-height: 1.5;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #0d1b1c;
-    --superficie: #14282a;
-    --texto: #e8f1ee;
-    --suave: #93aaa5;
-    --borda: #28403f;
-    --destaque: #3fc9a8;
-    --destaque-fundo: #12392f;
-    --sequencia: #f2b24a;
-    --perigo: #ef8a7a;
-  }
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--fundo);
-}
-
-button {
-  font: inherit;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--destaque);
-  outline-offset: 2px;
-}
-
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button, a { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #ad94c1; outline-offset: 4px; }
+svg { flex-shrink: 0; vertical-align: middle; }
+::selection { background: #e4d9ef; color: var(--texto); }
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

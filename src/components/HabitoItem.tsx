@@ -1,4 +1,6 @@
 import type { Habito } from "../types";
+import Icon from "./Icon";
+
 import {
   adicionarDias,
   calcularSequencia,
@@ -13,20 +15,41 @@ interface HabitoItemProps {
   onRemover: (id: number) => void;
 }
 
-function HabitoItem({ habito, hoje, onToggle, onRemover }: HabitoItemProps) {
+function HabitoItem({
+  habito,
+  hoje,
+  onToggle,
+  onRemover,
+}: HabitoItemProps) {
   const feito = feitoNoPeriodo(habito, hoje);
-  const sequencia = calcularSequencia(habito, hoje);
-  // Os últimos 7 dias, do mais antigo até hoje
-  const ultimosDias = Array.from({ length: 7 }, (_, i) =>
-    adicionarDias(hoje, i - 6)
+
+  const sequencia = calcularSequencia(
+    habito,
+    hoje
   );
 
+  const ultimosDias = Array.from(
+    { length: 7 },
+    (_, i) => adicionarDias(hoje, i - 6)
+  );
+
+  const datasConcluidas = ultimosDias
+    .filter((dia) =>
+      habito.concluidoEm.includes(dia)
+    )
+    .map(formatarData)
+    .join(", ");
+
   return (
-    <li className={feito ? "habito feito" : "habito"}>
+    <li
+      className={
+        feito ? "habito feito" : "habito"
+      }
+    >
       <button
         className="marcar"
         aria-pressed={feito}
-        aria-label={`Marcar ${habito.nome} como feito`}
+        aria-label={`Conclusão de ${habito.nome}`}
         onClick={() => onToggle(habito.id)}
       >
         {feito ? "✓" : ""}
@@ -34,20 +57,40 @@ function HabitoItem({ habito, hoje, onToggle, onRemover }: HabitoItemProps) {
 
       <div className="habito-info">
         <strong>{habito.nome}</strong>
-        {habito.descricao && <span>{habito.descricao}</span>}
+
+        {habito.descricao && (
+          <span>{habito.descricao}</span>
+        )}
+
         <div className="habito-meta">
           <span className="etiqueta">
-            {habito.frequencia === "diario" ? "Diário" : "Semanal"}
+            {habito.frequencia === "diario"
+              ? "Diário"
+              : "Semanal"}
           </span>
+
           {sequencia >= 2 && (
-            <span className="sequencia">{sequencia} dias seguidos</span>
+            <span className="sequencia">
+              {sequencia} dias seguidos
+            </span>
           )}
-          <span className="pontos" aria-hidden="true">
+
+          <span
+            className="pontos"
+            role="img"
+            aria-label={`Últimos 7 dias. Conclusões: ${
+              datasConcluidas || "nenhuma"
+            }`}
+          >
             {ultimosDias.map((dia) => (
               <span
                 key={dia}
                 title={formatarData(dia)}
-                className={habito.concluidoEm.includes(dia) ? "ponto cheio" : "ponto"}
+                className={
+                  habito.concluidoEm.includes(dia)
+                    ? "ponto cheio"
+                    : "ponto"
+                }
               />
             ))}
           </span>
@@ -59,7 +102,7 @@ function HabitoItem({ habito, hoje, onToggle, onRemover }: HabitoItemProps) {
         onClick={() => onRemover(habito.id)}
         aria-label={`Remover ${habito.nome}`}
       >
-        Remover
+        <Icon name="trash" size={15} />
       </button>
     </li>
   );
