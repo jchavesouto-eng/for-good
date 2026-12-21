@@ -47,10 +47,10 @@ git --version
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/jchavesouto-eng/habit-tracker.git
+git clone https://github.com/jchavesouto-eng/for-good.git
 
 # 2. Entre na pasta do projeto
-cd habit-tracker
+cd for-good
 
 # 3. Instale as dependências
 npm install
